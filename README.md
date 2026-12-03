@@ -13,7 +13,7 @@ If you have any questions, please reach out to us via [discord](https://discord.
 ## Install
 
 ```sh
-go get -u github.com/magichourhq/magic-hour-go
+go get -u github.com/magichourhq/magic-hour-go/client
 ```
 
 ## Usage
