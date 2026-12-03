@@ -11,7 +11,7 @@ type V1AutoSubtitleGeneratorCreateBodyStyleCustomConfig struct {
 	Font nullable.Nullable[string] `json:"font,omitempty"`
 	// Font size in pixels. If not provided, the font size is automatically calculated based on the video resolution.
 	FontSize nullable.Nullable[float64] `json:"font_size,omitempty"`
-	// Font style (e.g., normal, italic, bold)
+	// Use a style the selected Google Font offers. If it only offers Regular, set font_style to regular.
 	FontStyle nullable.Nullable[string] `json:"font_style,omitempty"`
 	// Color used to highlight the current spoken text
 	HighlightedTextColor nullable.Nullable[string] `json:"highlighted_text_color,omitempty"`
