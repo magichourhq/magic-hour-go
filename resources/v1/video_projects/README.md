@@ -92,13 +92,13 @@ V1VideoProjectsGetResponse {
 CreatedAt: "1970-01-01T00:00:00",
 CreditsCharged: 450,
 Download: nullable.NewValue(V1VideoProjectsGetResponseDownload {
-ExpiresAt: "2024-10-19T05:16:19.027Z",
-Url: "https://videos.magichour.ai/id/output.mp4",
+ExpiresAt: "2099-01-01T00:00:00.000Z",
+Url: "https://d28dkohlqf5vwj.cloudfront.net/api-assets/examples/face-swap-compressed.mp4",
 }),
 Downloads: []V1VideoProjectsGetResponseDownloadsItem{
 V1VideoProjectsGetResponseDownloadsItem {
-ExpiresAt: "2024-10-19T05:16:19.027Z",
-Url: "https://videos.magichour.ai/id/output.mp4",
+ExpiresAt: "2099-01-01T00:00:00.000Z",
+Url: "https://d28dkohlqf5vwj.cloudfront.net/api-assets/examples/face-swap-compressed.mp4",
 },
 },
 Enabled: true,
@@ -108,13 +108,13 @@ Code: "no_source_face",
 Message: "Please use an image with a detectable face",
 }),
 Fps: 30.0,
-Height: 960,
+Height: 674,
 Id: "cuid-example",
 Name: nullable.NewValue("Example Name"),
 StartSeconds: 0.0,
 Status: V1VideoProjectsGetResponseStatusEnumComplete,
 TotalFrameCost: 123,
 Type: "FACE_SWAP",
-Width: 512,
+Width: 1200,
 }
 ```

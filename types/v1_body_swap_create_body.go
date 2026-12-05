@@ -10,6 +10,6 @@ type V1BodySwapCreateBody struct {
 	Assets V1BodySwapCreateBodyAssets `json:"assets"`
 	// Give your image a custom name for easy identification.
 	Name nullable.Nullable[string] `json:"name,omitempty"`
-	// Output resolution. Determines credits charged for the run.
+	// Output resolution. On Free, use 640px. Resolution determines the credits charged.
 	Resolution V1BodySwapCreateBodyResolutionEnum `json:"resolution"`
 }

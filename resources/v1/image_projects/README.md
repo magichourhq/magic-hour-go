@@ -93,8 +93,8 @@ CreatedAt: "1970-01-01T00:00:00",
 CreditsCharged: 5,
 Downloads: []V1ImageProjectsGetResponseDownloadsItem{
 V1ImageProjectsGetResponseDownloadsItem {
-ExpiresAt: "2024-10-19T05:16:19.027Z",
-Url: "https://videos.magichour.ai/id/output.png",
+ExpiresAt: "2099-01-01T00:00:00.000Z",
+Url: "https://d28dkohlqf5vwj.cloudfront.net/api-assets/playground/image-perfume.png",
 },
 },
 Enabled: true,

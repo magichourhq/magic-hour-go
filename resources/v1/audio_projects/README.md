@@ -93,8 +93,8 @@ CreatedAt: "1970-01-01T00:00:00",
 CreditsCharged: 2,
 Downloads: []V1AudioProjectsGetResponseDownloadsItem{
 V1AudioProjectsGetResponseDownloadsItem {
-ExpiresAt: "2024-10-19T05:16:19.027Z",
-Url: "https://videos.magichour.ai/id/output.wav",
+ExpiresAt: "2099-01-01T00:00:00.000Z",
+Url: "https://docs.magichour.ai/get-started/images/voicegeneratorexample1.mp3",
 },
 },
 Enabled: true,
