@@ -300,7 +300,6 @@ const (
 	V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnumDaveRapper                 V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum = "Dave (rapper)"
 	V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnumDaveBautista               V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum = "Dave Bautista"
 	V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnumDaveChappelle              V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum = "Dave Chappelle"
-	V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnumDaveGrohl                  V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum = "Dave Grohl"
 	V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnumDaveRubin                  V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum = "Dave Rubin"
 	V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnumDavidAttenborough          V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum = "David Attenborough"
 	V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnumDavidBeckham               V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum = "David Beckham"

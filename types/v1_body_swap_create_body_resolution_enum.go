@@ -1,6 +1,6 @@
 package types
 
-// Output resolution. Determines credits charged for the run.
+// Output resolution. On Free, use 640px. Resolution determines the credits charged.
 type V1BodySwapCreateBodyResolutionEnum string
 
 const (
