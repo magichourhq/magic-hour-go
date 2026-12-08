@@ -36,6 +36,68 @@ func main() {
 }
 ```
 
+### List video projects <a name="list"></a>
+
+Returns the authenticated account's video projects, newest first. Deleted videos are not included. Filter by status, for example `complete` for finished videos. To get download URLs, pass a project's `id` to Get video details. To fetch the next page, pass the response's next_cursor as cursor.
+
+**API Endpoint**: `GET /v1/video-projects`
+
+#### Parameters
+
+| Parameter | Required | Description                                                        | Example                                 |
+| --------- | :------: | ------------------------------------------------------------------ | --------------------------------------- |
+| `Cursor`  |    ✗     | Opaque pagination cursor from the previous response's next_cursor. | `"string"`                              |
+| `Limit`   |    ✗     | Maximum number of videos to return. Defaults to 20.                | `20`                                    |
+| `Status`  |    ✗     | Only return videos with this status.                               | `V1VideoProjectsListStatusEnumComplete` |
+
+#### Example Snippet
+
+```go
+package main
+
+import (
+	os "os"
+
+	sdk "github.com/magichourhq/magic-hour-go/client"
+	nullable "github.com/magichourhq/magic-hour-go/nullable"
+	video_projects "github.com/magichourhq/magic-hour-go/resources/v1/video_projects"
+	types "github.com/magichourhq/magic-hour-go/types"
+)
+
+func main() {
+	client := sdk.NewClient(
+		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
+	)
+	res, err := client.V1.VideoProjects.List(video_projects.ListRequest{
+		Limit:  nullable.NewValue(20),
+		Status: nullable.NewValue(types.V1VideoProjectsListStatusEnumComplete),
+	})
+}
+```
+
+#### Response
+
+##### Type
+
+[V1VideoProjectsListResponse](/types/v1_video_projects_list_response.go)
+
+##### Example
+
+```go
+V1VideoProjectsListResponse {
+Items: []V1VideoProjectsListResponseItemsItem{
+V1VideoProjectsListResponseItemsItem {
+CreatedAt: "1970-01-01T00:00:00",
+Id: "cuid-example",
+Name: nullable.NewValue("Example Name"),
+Status: V1VideoProjectsListResponseItemsItemStatusEnumComplete,
+Type: "FACE_SWAP",
+},
+},
+NextCursor: nullable.NewValue("string"),
+}
+```
+
 ### Get video details <a name="get"></a>
 
 Check the progress of a video project. The `downloads` field is populated after a successful render.

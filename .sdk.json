@@ -1,5 +1,5 @@
 {
-  "id": "244e86e9-9032-4448-9961-d2feeb2b6b9f",
+  "id": "38ce5b4a-71bc-4028-b8e5-eba80d42e9e3",
   "tracked_paths": [
     {
       "editable": true,
@@ -1628,6 +1628,22 @@
     {
       "editable": false,
       "path": "types/v1_video_projects_get_response_status_enum.go"
+    },
+    {
+      "editable": false,
+      "path": "types/v1_video_projects_list_response.go"
+    },
+    {
+      "editable": false,
+      "path": "types/v1_video_projects_list_response_items_item.go"
+    },
+    {
+      "editable": false,
+      "path": "types/v1_video_projects_list_response_items_item_status_enum.go"
+    },
+    {
+      "editable": false,
+      "path": "types/v1_video_projects_list_status_enum.go"
     },
     {
       "editable": false,

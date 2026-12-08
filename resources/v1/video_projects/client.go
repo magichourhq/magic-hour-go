@@ -71,6 +71,71 @@ func (c *Client) Delete(request DeleteRequest, reqModifiers ...RequestModifier) 
 
 }
 
+// List video projects
+//
+// Returns the authenticated account's video projects, newest first. Deleted videos are not included. Filter by status, for example `complete` for finished videos. To get download URLs, pass a project's `id` to Get video details. To fetch the next page, pass the response's next_cursor as cursor.
+//
+// GET /v1/video-projects
+func (c *Client) List(request ListRequest, reqModifiers ...RequestModifier) (types.V1VideoProjectsListResponse, error) {
+	// URL formatting
+	targetUrl, err := c.coreClient.BuildURL("/v1/" + "video-projects")
+	if err != nil {
+		return types.V1VideoProjectsListResponse{}, err
+	}
+
+	// Query params
+	params := targetUrl.Query()
+	sdkcore.AddQueryParam(params, "cursor", request.Cursor, "form", true)
+	sdkcore.AddQueryParam(params, "limit", request.Limit, "form", true)
+	sdkcore.AddQueryParam(params, "status", request.Status, "form", true)
+	targetUrl.RawQuery = params.Encode()
+
+	// Init request
+	req, err := http.NewRequest("GET", targetUrl.String(), nil)
+	if err != nil {
+		return types.V1VideoProjectsListResponse{}, err
+	}
+
+	// Add headers
+	req.Header.Add("x-sideko-sdk-language", "Go")
+
+	// Add auth
+	err = c.coreClient.AddAuth(req, "bearerAuth")
+	if err != nil {
+		return types.V1VideoProjectsListResponse{}, err
+	}
+
+	// Add base client & request level modifiers
+	if err := c.coreClient.ApplyModifiers(req, reqModifiers); err != nil {
+		return types.V1VideoProjectsListResponse{}, err
+	}
+
+	// Dispatch request
+	resp, err := c.coreClient.HttpClient.Do(req)
+	if err != nil {
+		return types.V1VideoProjectsListResponse{}, err
+	}
+
+	// Check status
+	if resp.StatusCode >= 300 {
+		return types.V1VideoProjectsListResponse{}, sdkcore.NewApiError(*req, *resp)
+	}
+
+	// Handle response
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return types.V1VideoProjectsListResponse{}, err
+	}
+	var bodyData types.V1VideoProjectsListResponse
+	err = json.Unmarshal(body, &bodyData)
+	if err != nil {
+		return types.V1VideoProjectsListResponse{}, err
+	}
+	return bodyData, nil
+
+}
+
 // Get video details
 //
 // Check the progress of a video project. The `downloads` field is populated after a successful render.

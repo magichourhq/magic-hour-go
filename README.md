@@ -218,6 +218,7 @@ res, err := client.V1.AiImageGenerator.Create(
 
 - [delete](resources/v1/video_projects/README.md#delete) - Delete video
 - [get](resources/v1/video_projects/README.md#get) - Get video details
+- [list](resources/v1/video_projects/README.md#list) - List video projects
 
 ### [V1.VideoToVideo](resources/v1/video_to_video/README.md)
 
