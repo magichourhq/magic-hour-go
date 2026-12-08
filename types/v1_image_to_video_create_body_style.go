@@ -14,7 +14,7 @@ type V1ImageToVideoCreateBodyStyle struct {
 	HighQuality nullable.Nullable[bool] `json:"high_quality,omitempty"`
 	// The prompt used for the video. Maximum length depends on the model that runs, in characters:
 	//
-	// * **`gemini-omni-1.2`**: 4000 characters.
+	// * **`gemini-omni-1.2`**: 10000 characters.
 	// * **`kling-2.6`**: 2500 characters.
 	// * **`kling-3.0`**: 2500 characters.
 	// * **`kling-4.0`**: 10000 characters.
