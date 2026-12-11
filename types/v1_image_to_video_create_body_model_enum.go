@@ -4,6 +4,7 @@ package types
 //
 // * `default`: automatically selects a model based on subscription tier, resolution and duration.
 // * `gemini-omni-1.2`: Best for precise clips up to 15s, references, and high-resolution output.
+// * `happywan`: Clips up to 45 seconds with native audio and end-frame control.
 // * `kling-2.6`: Best for action, motion blur, and controlled camera moves.
 // * `kling-3.0`: Best for cinematic stories, references, and optional audio.
 // * `kling-4.0`: Create cinematic videos with image and video references and optional audio.
@@ -28,6 +29,7 @@ const (
 	V1ImageToVideoCreateBodyModelEnumDefault        V1ImageToVideoCreateBodyModelEnum = "default"
 	V1ImageToVideoCreateBodyModelEnumGeminiOmni11   V1ImageToVideoCreateBodyModelEnum = "gemini-omni-1.1"
 	V1ImageToVideoCreateBodyModelEnumGeminiOmni12   V1ImageToVideoCreateBodyModelEnum = "gemini-omni-1.2"
+	V1ImageToVideoCreateBodyModelEnumHappywan       V1ImageToVideoCreateBodyModelEnum = "happywan"
 	V1ImageToVideoCreateBodyModelEnumKling16        V1ImageToVideoCreateBodyModelEnum = "kling-1.6"
 	V1ImageToVideoCreateBodyModelEnumKling25        V1ImageToVideoCreateBodyModelEnum = "kling-2.5"
 	V1ImageToVideoCreateBodyModelEnumKling25Audio   V1ImageToVideoCreateBodyModelEnum = "kling-2.5-audio"

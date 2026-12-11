@@ -13,6 +13,7 @@ type CreateRequest struct {
 	//
 	// Audio support varies by model:
 	// * **`gemini-omni-1.2`**: Toggle-able: no additional credits for audio
+	// * **`happywan`**: Toggle-able: no additional credits for audio
 	// * **`kling-2.6`**: Not supported
 	// * **`kling-3.0`**: Toggle-able: audio adds extra credits when enabled
 	// * **`kling-4.0`**: Toggle-able: no additional credits for audio
@@ -32,6 +33,7 @@ type CreateRequest struct {
 	// The total duration of the output video in seconds. Supported durations depend on the chosen model:
 	//
 	// * **`gemini-omni-1.2`**: any integer from 3 to 15
+	// * **`happywan`**: any integer from 2 to 45
 	// * **`kling-2.6`**: 5, 10
 	// * **`kling-3.0`**: any integer from 3 to 15
 	// * **`kling-4.0`**: any integer from 3 to 30
@@ -56,6 +58,7 @@ type CreateRequest struct {
 	//
 	// * `default`: automatically selects a model based on subscription tier, resolution and duration.
 	// * `gemini-omni-1.2`: Best for precise clips up to 15s, references, and high-resolution output.
+	// * `happywan`: Clips up to 45 seconds with native audio and end-frame control.
 	// * `kling-2.6`: Best for action, motion blur, and controlled camera moves.
 	// * `kling-3.0`: Best for cinematic stories, references, and optional audio.
 	// * `kling-4.0`: Create cinematic videos with image and video references and optional audio.
@@ -81,6 +84,7 @@ type CreateRequest struct {
 	// When you choose a specific model on Free, pass `480p` explicitly for a model that supports it.
 	//
 	// * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
+	// * **`happywan`**: Supports 480p, 720p, 1080p.
 	// * **`kling-2.6`**: Supports 720p, 1080p.
 	// * **`kling-3.0`**: Supports 720p, 1080p, 4k.
 	// * **`kling-4.0`**: Supports 720p, 1080p.
