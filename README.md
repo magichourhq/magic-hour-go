@@ -214,6 +214,10 @@ res, err := client.V1.AiImageGenerator.Create(
 
 - [create](resources/v1/text_to_video/README.md#create) - Text-to-Video
 
+### [V1.VideoImport](resources/v1/video_import/README.md)
+
+- [create](resources/v1/video_import/README.md#create) - Import Video
+
 ### [V1.VideoProjects](resources/v1/video_projects/README.md)
 
 - [delete](resources/v1/video_projects/README.md#delete) - Delete video

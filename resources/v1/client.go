@@ -41,6 +41,7 @@ import (
 	photo_colorizer "github.com/magichourhq/magic-hour-go/resources/v1/photo_colorizer"
 	saved_items "github.com/magichourhq/magic-hour-go/resources/v1/saved_items"
 	text_to_video "github.com/magichourhq/magic-hour-go/resources/v1/text_to_video"
+	video_import "github.com/magichourhq/magic-hour-go/resources/v1/video_import"
 	video_projects "github.com/magichourhq/magic-hour-go/resources/v1/video_projects"
 	video_to_video "github.com/magichourhq/magic-hour-go/resources/v1/video_to_video"
 	voices "github.com/magichourhq/magic-hour-go/resources/v1/voices"
@@ -87,6 +88,7 @@ type Client struct {
 	LipSync                *lip_sync.Client
 	PhotoColorizer         *photo_colorizer.Client
 	TextToVideo            *text_to_video.Client
+	VideoImport            *video_import.Client
 	VideoToVideo           *video_to_video.Client
 }
 type RequestModifier = func(req *http.Request) error
@@ -134,6 +136,7 @@ func NewClient(coreClient *sdkcore.CoreClient) *Client {
 		LipSync:                lip_sync.NewClient(coreClient),
 		PhotoColorizer:         photo_colorizer.NewClient(coreClient),
 		TextToVideo:            text_to_video.NewClient(coreClient),
+		VideoImport:            video_import.NewClient(coreClient),
 		VideoToVideo:           video_to_video.NewClient(coreClient),
 	}
 
