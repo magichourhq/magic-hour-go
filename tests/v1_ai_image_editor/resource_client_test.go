@@ -22,7 +22,7 @@ func TestCreate200SuccessAllParams(t *testing.T) {
 			ImageFilePath: nullable.NewValue("string"),
 			ImageFilePaths: nullable.NewValue([]string{
 				"api-assets/id/1234.png",
-				"api-assets/id/1235.png",
+				"saved-items/user-id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
 			}),
 		},
 		ImageCount: nullable.NewValue(1.0),

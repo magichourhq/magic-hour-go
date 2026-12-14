@@ -1,5 +1,5 @@
 {
-  "id": "bf81f27e-2a10-49bb-bc10-af8f42339447",
+  "id": "c3a2b76f-b205-4f69-a386-c07949c91779",
   "tracked_paths": [
     {
       "editable": true,
@@ -579,6 +579,18 @@
     },
     {
       "editable": true,
+      "path": "resources/v1/video_import/README.md"
+    },
+    {
+      "editable": false,
+      "path": "resources/v1/video_import/client.go"
+    },
+    {
+      "editable": false,
+      "path": "resources/v1/video_import/request_types.go"
+    },
+    {
+      "editable": true,
       "path": "resources/v1/video_projects/README.md"
     },
     {
@@ -772,6 +784,10 @@
     {
       "editable": false,
       "path": "tests/v1_text_to_video/resource_client_test.go"
+    },
+    {
+      "editable": false,
+      "path": "tests/v1_video_import/resource_client_test.go"
     },
     {
       "editable": false,
@@ -1608,6 +1624,18 @@
     {
       "editable": false,
       "path": "types/v1_text_to_video_create_response.go"
+    },
+    {
+      "editable": false,
+      "path": "types/v1_video_import_create_body.go"
+    },
+    {
+      "editable": false,
+      "path": "types/v1_video_import_create_body_assets.go"
+    },
+    {
+      "editable": false,
+      "path": "types/v1_video_import_create_response.go"
     },
     {
       "editable": false,
