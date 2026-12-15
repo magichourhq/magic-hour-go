@@ -36,6 +36,7 @@ const (
 	V1TextToVideoCreateBodyModelEnumKling26        V1TextToVideoCreateBodyModelEnum = "kling-2.6"
 	V1TextToVideoCreateBodyModelEnumKling30        V1TextToVideoCreateBodyModelEnum = "kling-3.0"
 	V1TextToVideoCreateBodyModelEnumKling40        V1TextToVideoCreateBodyModelEnum = "kling-4.0"
+	V1TextToVideoCreateBodyModelEnumKling45Preview V1TextToVideoCreateBodyModelEnum = "kling-4.5-preview"
 	V1TextToVideoCreateBodyModelEnumLtx2           V1TextToVideoCreateBodyModelEnum = "ltx-2"
 	V1TextToVideoCreateBodyModelEnumLtx23          V1TextToVideoCreateBodyModelEnum = "ltx-2.3"
 	V1TextToVideoCreateBodyModelEnumLtx25          V1TextToVideoCreateBodyModelEnum = "ltx-2.5"
