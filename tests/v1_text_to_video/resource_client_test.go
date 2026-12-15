@@ -21,7 +21,7 @@ func TestCreate200SuccessAllParams(t *testing.T) {
 		Audio:       nullable.NewValue(true),
 		EndSeconds:  5.0,
 		Model:       nullable.NewValue(types.V1TextToVideoCreateBodyModelEnumLtx25),
-		Name:        nullable.NewValue("My Text To Video video"),
+		Name:        nullable.NewValue("My Text to Video video"),
 		Orientation: nullable.NewValue(types.V1TextToVideoCreateBodyOrientationEnumLandscape),
 		References: nullable.NewValue([]types.V1TextToVideoCreateBodyReferencesItem{
 			types.V1TextToVideoCreateBodyReferencesItem{

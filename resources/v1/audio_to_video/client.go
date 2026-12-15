@@ -28,7 +28,7 @@ func NewClient(coreClient *sdkcore.CoreClient) *Client {
 //
 // **What this API does**
 //
-// Create the same Audio To Video you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
+// Create the same Audio to Video you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
 //
 // **Good for**
 // - Automation and batch processing
