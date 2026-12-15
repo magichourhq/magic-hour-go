@@ -10,14 +10,14 @@ Get the credits an image create request charges. Pass `tool`, then the fields be
 
 #### Parameters
 
-| Parameter     | Required | Description                                                                                                                             | Example                                    |
-| ------------- | :------: | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `Tool`        |    ✓     | The create endpoint to price, named by its path. For example `ai-image-editor` for `POST /v1/ai-image-editor`.                          | `V1EstimateImageListToolEnumAiImageEditor` |
-| `ImageCount`  |    ✗     | The `image_count` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Defaults to 1.                                | `4`                                        |
-| `Mode`        |    ✗     | The `style.mode` of the create request. Used by `ai-image-upscaler`. One of `preserve`, `balanced`, `creative`. Defaults to `balanced`. | `"string"`                                 |
-| `Model`       |    ✗     | The `model` of the create request. Used by `ai-image-generator`, `ai-image-editor`.                                                     | `"nano-banana-2.1"`                        |
-| `Resolution`  |    ✗     | The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`. One of `640px`, `1k`, `2k`, `4k`. | `"2k"`                                     |
-| `ScaleFactor` |    ✗     | The `scale_factor` of the create request. Used by `ai-image-upscaler`. One of `2`, `4`.                                                 | `123.0`                                    |
+| Parameter     | Required | Description                                                                                                                                                                                                                                                   | Example                                    |
+| ------------- | :------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `Tool`        |    ✓     | The create endpoint to price, named by its path. For example `ai-image-editor` for `POST /v1/ai-image-editor`.                                                                                                                                                | `V1EstimateImageListToolEnumAiImageEditor` |
+| `ImageCount`  |    ✗     | The `image_count` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Defaults to 1.                                                                                                                                                      | `4`                                        |
+| `Mode`        |    ✗     | The `style.mode` of the create request. Used by `ai-image-upscaler`. One of `preserve`, `balanced`, `creative`. Defaults to `balanced`.                                                                                                                       | `"string"`                                 |
+| `Model`       |    ✗     | The `model` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Omit it or pass `default` to price the model the create request uses for your plan.                                                                                       | `"nano-banana-2.1"`                        |
+| `Resolution`  |    ✗     | The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`. One of `640px`, `1k`, `2k`, `4k`. `ai-image-generator` and `ai-image-editor` default to the resolution the create request uses for your model and plan. | `"2k"`                                     |
+| `ScaleFactor` |    ✗     | The `scale_factor` of the create request. Used by `ai-image-upscaler`. One of `2`, `4`.                                                                                                                                                                       | `123.0`                                    |
 
 #### Example Snippet
 

@@ -20,7 +20,7 @@ func TestCreate200SuccessAllParams(t *testing.T) {
 		AspectRatio: nullable.NewValue(types.V1AiImageGeneratorCreateBodyAspectRatioEnum11),
 		ImageCount:  1,
 		Model:       nullable.NewValue(types.V1AiImageGeneratorCreateBodyModelEnumZImageTurbo),
-		Name:        nullable.NewValue("My Ai Image image"),
+		Name:        nullable.NewValue("My AI Image image"),
 		Orientation: nullable.NewValue(types.V1AiImageGeneratorCreateBodyOrientationEnumLandscape),
 		Resolution:  nullable.NewValue(types.V1AiImageGeneratorCreateBodyResolutionEnum640px),
 		Style: types.V1AiImageGeneratorCreateBodyStyle{

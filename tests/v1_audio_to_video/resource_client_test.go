@@ -22,7 +22,7 @@ func TestCreate200SuccessAllParams(t *testing.T) {
 			ImageFilePath: nullable.NewValue("api-assets/id/1234.png"),
 		},
 		EndSeconds:   5.0,
-		Name:         nullable.NewValue("My Audio To Video video"),
+		Name:         nullable.NewValue("My Audio to Video video"),
 		Resolution:   nullable.NewValue(types.V1AudioToVideoCreateBodyResolutionEnum480p),
 		StartSeconds: nullable.NewValue(0.0),
 		Style: nullable.NewValue(types.V1AudioToVideoCreateBodyStyle{
