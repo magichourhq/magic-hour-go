@@ -32,7 +32,7 @@ type V1ImageToVideoCreateBodyStyle struct {
 	// * **`wan-2.2`**: 10000 characters.
 	// * **`wan-3.0`**: 10000 characters.
 	//
-	// For `default`, the limit of the automatically selected model applies. Selection depends on subscription tier, resolution and duration. Specify an explicit model to use a known prompt limit. Prompts exceeding the effective model's limit are rejected, not truncated.
+	// For `default`, the limit of the automatically selected model applies. Selection depends on your account's model access, resolution, and duration. Specify an explicit model to use a known prompt limit. Prompts exceeding the effective model's limit are rejected, not truncated.
 	Prompt nullable.Nullable[string] `json:"prompt,omitempty"`
 	// DEPRECATED: Please use `resolution` field instead. For backward compatibility:
 	// * `quick` maps to 720p resolution

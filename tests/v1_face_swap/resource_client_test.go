@@ -33,6 +33,7 @@ func TestCreate200SuccessAllParams(t *testing.T) {
 		EndSeconds:   5.0,
 		Height:       nullable.NewValue(123),
 		Name:         nullable.NewValue("My Face Swap video"),
+		Resolution:   nullable.NewValue(types.V1FaceSwapCreateBodyResolutionEnum480p),
 		StartSeconds: 0.0,
 		Style: nullable.NewValue(types.V1FaceSwapCreateBodyStyle{
 			Version: nullable.NewValue(types.V1FaceSwapCreateBodyStyleVersionEnumDefault),

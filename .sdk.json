@@ -1,5 +1,5 @@
 {
-  "id": "418b7221-971b-44dd-9af9-80aef907d700",
+  "id": "f1924ea6-900d-40c2-b3d5-dad064a001ba",
   "tracked_paths": [
     {
       "editable": true,
@@ -1411,6 +1411,10 @@
     },
     {
       "editable": false,
+      "path": "types/v1_face_swap_create_body_resolution_enum.go"
+    },
+    {
+      "editable": false,
       "path": "types/v1_face_swap_create_body_style.go"
     },
     {
@@ -1436,6 +1440,10 @@
     {
       "editable": false,
       "path": "types/v1_face_swap_photo_create_body_assets_face_swap_mode_enum.go"
+    },
+    {
+      "editable": false,
+      "path": "types/v1_face_swap_photo_create_body_resolution_enum.go"
     },
     {
       "editable": false,
@@ -1468,6 +1476,10 @@
     {
       "editable": false,
       "path": "types/v1_head_swap_create_body_assets.go"
+    },
+    {
+      "editable": false,
+      "path": "types/v1_head_swap_create_body_resolution_enum.go"
     },
     {
       "editable": false,
@@ -1540,6 +1552,10 @@
     {
       "editable": false,
       "path": "types/v1_lip_sync_create_body_assets_video_source_enum.go"
+    },
+    {
+      "editable": false,
+      "path": "types/v1_lip_sync_create_body_resolution_enum.go"
     },
     {
       "editable": false,

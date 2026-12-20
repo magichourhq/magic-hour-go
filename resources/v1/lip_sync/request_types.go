@@ -15,10 +15,12 @@ type CreateRequest struct {
 	//
 	// This field is retained only for backward compatibility and will be removed in a future release.
 	Height nullable.Nullable[int] `json:"height,omitempty"`
-	// Defines the maximum FPS (frames per second) for the output video. If the input video's FPS is lower than this limit, the output video will retain the input FPS. This is useful for reducing unnecessary frame usage in scenarios where high FPS is not required.
+	// Caps the output frame rate. This does not change the price.
 	MaxFpsLimit nullable.Nullable[float64] `json:"max_fps_limit,omitempty"`
 	// Give your video a custom name for easy identification.
 	Name nullable.Nullable[string] `json:"name,omitempty"`
+	// Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
+	Resolution nullable.Nullable[types.V1LipSyncCreateBodyResolutionEnum] `json:"resolution,omitempty"`
 	// Start time of your clip (seconds). Must be ≥ 0.
 	StartSeconds float64 `json:"start_seconds"`
 	// Attributes used to dictate the style of the output

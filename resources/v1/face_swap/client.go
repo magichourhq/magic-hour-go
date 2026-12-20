@@ -41,6 +41,7 @@ func (c *Client) Create(request CreateRequest, reqModifiers ...RequestModifier) 
 	reqBody, err := json.Marshal(types.V1FaceSwapCreateBody{
 		Height:       request.Height,
 		Name:         request.Name,
+		Resolution:   request.Resolution,
 		Style:        request.Style,
 		Width:        request.Width,
 		Assets:       request.Assets,
