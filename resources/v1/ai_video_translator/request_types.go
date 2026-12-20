@@ -13,7 +13,7 @@ type CreateRequest struct {
 	EndSeconds float64 `json:"end_seconds"`
 	// Give your video a custom name for easy identification.
 	Name nullable.Nullable[string] `json:"name,omitempty"`
-	// Output video resolution. Defaults to 480p. 720p and 1080p require a paid plan.
+	// Output video resolution. Defaults to 480p. 720p and 1080p require a paid account.
 	Resolution nullable.Nullable[types.V1AiVideoTranslatorCreateBodyResolutionEnum] `json:"resolution,omitempty"`
 	// Start time of your clip (seconds). Must be ≥ 0.
 	StartSeconds nullable.Nullable[float64] `json:"start_seconds,omitempty"`

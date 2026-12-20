@@ -26,7 +26,7 @@ func NewClient(coreClient *sdkcore.CoreClient) *Client {
 
 // Face Swap Photo
 //
-// Create a face swap photo. Each photo costs 10 credits. The height/width of the output image depends on your subscription. Please refer to our [pricing](https://magichour.ai/pricing) page for more details
+// Create a face swap photo. Photos start at 10 credits. Cost depends on the selected resolution.
 //
 // POST /v1/face-swap-photo
 func (c *Client) Create(request CreateRequest, reqModifiers ...RequestModifier) (types.V1FaceSwapPhotoCreateResponse, error) {
@@ -39,8 +39,9 @@ func (c *Client) Create(request CreateRequest, reqModifiers ...RequestModifier) 
 	// Prep body
 	reqBodyBuf := &bytes.Buffer{}
 	reqBody, err := json.Marshal(types.V1FaceSwapPhotoCreateBody{
-		Name:   request.Name,
-		Assets: request.Assets,
+		Name:       request.Name,
+		Resolution: request.Resolution,
+		Assets:     request.Assets,
 	})
 	if err != nil {
 		return types.V1FaceSwapPhotoCreateResponse{}, err

@@ -15,7 +15,7 @@ type ListRequest struct {
 	Mode nullable.Nullable[string] `json:"mode,omitempty"`
 	// The `model` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Omit it or pass `default` to price the model the create request uses for your plan.
 	Model nullable.Nullable[string] `json:"model,omitempty"`
-	// The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`. One of `640px`, `1k`, `2k`, `4k`. `ai-image-generator` and `ai-image-editor` default to the resolution the create request uses for your model and plan.
+	// The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`, `head-swap`, `face-swap-photo`. One of `640px`, `1k`, `2k`, `4k`. `ai-image-generator` and `ai-image-editor` default to the resolution the create request uses for your model and plan.
 	Resolution nullable.Nullable[string] `json:"resolution,omitempty"`
 	// The `scale_factor` of the create request. Used by `ai-image-upscaler`. One of `2`, `4`.
 	ScaleFactor nullable.Nullable[float64] `json:"scale_factor,omitempty"`

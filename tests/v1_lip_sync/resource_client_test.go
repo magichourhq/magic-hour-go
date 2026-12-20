@@ -27,6 +27,7 @@ func TestCreate200SuccessAllParams(t *testing.T) {
 		Height:       nullable.NewValue(123),
 		MaxFpsLimit:  nullable.NewValue(12.0),
 		Name:         nullable.NewValue("My Lip Sync video"),
+		Resolution:   nullable.NewValue(types.V1LipSyncCreateBodyResolutionEnum480p),
 		StartSeconds: 0.0,
 		Style: nullable.NewValue(types.V1LipSyncCreateBodyStyle{
 			GenerationMode: nullable.NewValue(types.V1LipSyncCreateBodyStyleGenerationModeEnumLite),
