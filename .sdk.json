@@ -30,27 +30,27 @@
       "path": "client/request_types.go"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "core/api_error.go"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "core/auth.go"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "core/binary_response.go"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "core/client.go"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "core/form_data.go"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "core/params.go"
     },
     {
