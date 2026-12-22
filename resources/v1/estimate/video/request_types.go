@@ -15,6 +15,8 @@ type ListRequest struct {
 	Audio nullable.Nullable[bool] `json:"audio,omitempty"`
 	// Whether any of the create request's `references` is a video. Used by `text-to-video`. Defaults to `false`.
 	HasVideoReference nullable.Nullable[bool] `json:"has_video_reference,omitempty"`
+	// The `style.mode` of the create request. Used by `character-replace`. Defaults to `replace`.
+	Mode nullable.Nullable[types.V1EstimateVideoListModeEnum] `json:"mode,omitempty"`
 	// The `model` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`. `image-to-video` and `text-to-video` default to `default`, the model the create request picks for your plan, resolution and duration. For `ai-video-editor`, omit the model or pass `default` to price the plan default.
 	Model nullable.Nullable[string] `json:"model,omitempty"`
 	// The `resolution` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`, `audio-to-video`, `ai-video-translator`, `ai-video-upscaler`, `face-swap`. `image-to-video`, `text-to-video` and `ai-video-editor` default to the resolution the create request uses for your model and plan. `ai-video-translator` and `face-swap` default to `480p`.

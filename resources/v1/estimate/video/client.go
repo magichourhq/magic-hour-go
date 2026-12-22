@@ -41,6 +41,7 @@ func (c *Client) List(request ListRequest, reqModifiers ...RequestModifier) (typ
 	sdkcore.AddQueryParam(params, "tool", request.Tool, "form", true)
 	sdkcore.AddQueryParam(params, "audio", request.Audio, "form", true)
 	sdkcore.AddQueryParam(params, "has_video_reference", request.HasVideoReference, "form", true)
+	sdkcore.AddQueryParam(params, "mode", request.Mode, "form", true)
 	sdkcore.AddQueryParam(params, "model", request.Model, "form", true)
 	sdkcore.AddQueryParam(params, "resolution", request.Resolution, "form", true)
 	sdkcore.AddQueryParam(params, "start_seconds", request.StartSeconds, "form", true)
