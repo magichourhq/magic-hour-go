@@ -17,7 +17,7 @@ type CreateRequest struct {
 	Height nullable.Nullable[int] `json:"height,omitempty"`
 	// Give your video a custom name for easy identification.
 	Name nullable.Nullable[string] `json:"name,omitempty"`
-	// Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
+	// Defaults to 480p. 720p and higher require a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Each started second is billed at the selected resolution. The source video limits output resolution.
 	Resolution nullable.Nullable[types.V1FaceSwapCreateBodyResolutionEnum] `json:"resolution,omitempty"`
 	// Start time of your clip (seconds). Must be ≥ 0.
 	StartSeconds float64 `json:"start_seconds"`
