@@ -97,6 +97,7 @@ ExpiresAt: "2099-01-01T00:00:00.000Z",
 Url: "https://docs.magichour.ai/get-started/images/voicegeneratorexample1.mp3",
 },
 },
+DurationSeconds: nullable.NewValue(3.92),
 Enabled: true,
 Error: nullable.NewValue(V1AudioProjectsGetResponseError {
 Code: "no_source_face",
