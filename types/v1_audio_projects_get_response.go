@@ -12,6 +12,8 @@ type V1AudioProjectsGetResponse struct {
 	// If an error occurred while generating the audio, credits will be refunded and this field will be updated to include the refund.
 	CreditsCharged int                                       `json:"credits_charged"`
 	Downloads      []V1AudioProjectsGetResponseDownloadsItem `json:"downloads"`
+	// Measured duration in seconds of the completed audio. Omitted when no measurement is available.
+	DurationSeconds nullable.Nullable[float64] `json:"duration_seconds,omitempty"`
 	// Whether this resource is active. If false, it is deleted.
 	Enabled bool `json:"enabled"`
 	// In the case of an error, this object will contain the error encountered during video render
