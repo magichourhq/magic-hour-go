@@ -1,6 +1,7 @@
 package core
 
 import (
+	json "encoding/json"
 	fmt "fmt"
 	io "io"
 	http "net/http"
@@ -16,7 +17,16 @@ type ApiError struct {
 }
 
 func (e ApiError) Error() string {
-	return fmt.Sprintf("Unexpected status code received %d from %s %s", e.StatusCode, e.Method, e.Url)
+	text := fmt.Sprintf("Unexpected status code received %d from %s %s", e.StatusCode, e.Method, e.Url)
+
+	var body struct {
+		Message string `json:"message"`
+	}
+	if json.Unmarshal(e.Data, &body) == nil && body.Message != "" {
+		text += ": " + body.Message
+	}
+
+	return text
 }
 
 func NewApiError(req http.Request, res http.Response) ApiError {
