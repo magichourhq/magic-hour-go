@@ -18,15 +18,66 @@ go get -u github.com/magichourhq/magic-hour-go/client
 
 ## Usage
 
-Initialize the client
+[Generate an API key](https://magichour.ai/developer), then save this as `main.go` in your Go module:
 
 ```go
+package main
+
 import (
+	"fmt"
+	"log"
+	"os"
+	"time"
+
 	sdk "github.com/magichourhq/magic-hour-go/client"
+	nullable "github.com/magichourhq/magic-hour-go/nullable"
+	text_to_video "github.com/magichourhq/magic-hour-go/resources/v1/text_to_video"
+	video_projects "github.com/magichourhq/magic-hour-go/resources/v1/video_projects"
+	types "github.com/magichourhq/magic-hour-go/types"
 )
 
-// generate your API Key at https://magichour.ai/developer
-client := sdk.NewClient(sdk.WithBearerAuth("my api key"))
+func main() {
+	client := sdk.NewClient(sdk.WithBearerAuth(os.Getenv("API_TOKEN")))
+
+	project, err := client.V1.TextToVideo.Create(text_to_video.CreateRequest{
+		Name:        nullable.NewValue("Text to Video quickstart"),
+		Model:       nullable.NewValue(types.V1TextToVideoCreateBodyModelEnumMinimaxH3),
+		Resolution:  nullable.NewValue(types.V1TextToVideoCreateBodyResolutionEnum480p),
+		AspectRatio: nullable.NewValue(types.V1TextToVideoCreateBodyAspectRatioEnum169),
+		EndSeconds:  5,
+		Style: types.V1TextToVideoCreateBodyStyle{
+			Prompt: "a dog running through a meadow",
+		},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("Project ID:", project.Id)
+
+	// Rendering takes a while, so check until the project finishes.
+	for {
+		video, err := client.V1.VideoProjects.Get(video_projects.GetRequest{Id: project.Id})
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println("Status:", video.Status)
+
+		switch video.Status {
+		case types.V1VideoProjectsGetResponseStatusEnumComplete:
+			fmt.Println("Download URL:", video.Downloads[0].Url)
+			return
+		case types.V1VideoProjectsGetResponseStatusEnumError, types.V1VideoProjectsGetResponseStatusEnumCanceled:
+			os.Exit(1)
+		}
+		time.Sleep(5 * time.Second)
+	}
+}
+```
+
+Run it to get the video's download URL:
+
+```sh
+API_TOKEN="your-api-key" go run main.go
 ```
 
 > [!WARNING]
