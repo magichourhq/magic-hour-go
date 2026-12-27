@@ -13,6 +13,8 @@ type ListRequest struct {
 	Tool types.V1EstimateVideoListToolEnum `json:"tool"`
 	// The `audio` of the create request. Used by `image-to-video`, `text-to-video`. Defaults to `false`.
 	Audio nullable.Nullable[bool] `json:"audio,omitempty"`
+	// Whether the create request sends `references`. If any is a video, set `has_video_reference` instead, which implies this and prices the video input. Used by `text-to-video`, where it can change the model that `default` selects. Defaults to `false`.
+	HasReferences nullable.Nullable[bool] `json:"has_references,omitempty"`
 	// Whether any of the create request's `references` is a video. Used by `text-to-video`. Defaults to `false`.
 	HasVideoReference nullable.Nullable[bool] `json:"has_video_reference,omitempty"`
 	// The `style.mode` of the create request. Used by `character-replace`. Defaults to `replace`.

@@ -29,7 +29,7 @@ func TestCreate200SuccessAllParams(t *testing.T) {
 			TargetFilePath: "api-assets/id/1234.png",
 		},
 		Name:       nullable.NewValue("My Face Swap image"),
-		Resolution: nullable.NewValue(types.V1FaceSwapPhotoCreateBodyResolutionEnum1k),
+		Resolution: nullable.NewValue(types.V1FaceSwapPhotoCreateBodyResolutionEnum640px),
 	})
 
 	if err != nil {

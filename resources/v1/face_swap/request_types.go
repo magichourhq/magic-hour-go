@@ -9,7 +9,7 @@ import (
 type CreateRequest struct {
 	// Provide the assets for face swap. For video, The `video_source` field determines whether `video_file_path` or `youtube_url` field is used
 	Assets types.V1FaceSwapCreateBodyAssets `json:"assets"`
-	// End time of your clip (seconds). Must be greater than start_seconds.
+	// End time of your clip (seconds). Must be greater than start_seconds and no later than the end of the video.
 	EndSeconds float64 `json:"end_seconds"`
 	// `height` is deprecated and no longer influences the output video's resolution.
 	//

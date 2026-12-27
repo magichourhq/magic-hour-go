@@ -23,7 +23,7 @@ func TestCreate200SuccessAllParams(t *testing.T) {
 		},
 		MaxResolution: nullable.NewValue(123),
 		Name:          nullable.NewValue("My Head Swap image"),
-		Resolution:    nullable.NewValue(types.V1HeadSwapCreateBodyResolutionEnum1k),
+		Resolution:    nullable.NewValue(types.V1HeadSwapCreateBodyResolutionEnum640px),
 	})
 
 	if err != nil {
