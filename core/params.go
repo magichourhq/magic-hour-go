@@ -7,6 +7,8 @@ import (
 	reflect "reflect"
 	strconv "strconv"
 	strings "strings"
+
+	"github.com/magichourhq/magic-hour-go/nullable"
 )
 
 func FmtStringParam(value interface{}) string {
@@ -61,6 +63,19 @@ func AddQueryParam(queryParams url.Values, paramName string, value interface{}, 
 
 func addFormQueryParam(queryParams url.Values, paramName string, value interface{}, explode bool) {
 	v := reflect.ValueOf(value)
+	if optionalValue, ok := value.(nullable.NullableLike); ok {
+		if v.Kind() == reflect.Ptr && v.IsNil() {
+			return
+		}
+		unwrapped, err := optionalValue.InterfaceValue()
+		if err != nil {
+			// Undefined and null optional fields are omitted from the query.
+			return
+		}
+		value = unwrapped
+		v = reflect.ValueOf(value)
+	}
+
 	// handle pointers
 	if v.Kind() == reflect.Ptr {
 		v = v.Elem()
