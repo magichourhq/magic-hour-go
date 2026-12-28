@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key.
+
 ### AI Voice Generator <a name="create"></a>
 
 Generate speech from text. Each character costs 0.1 credits. The cost is rounded up to the nearest whole number.
@@ -25,6 +27,8 @@ Generate speech from text. Each character costs 0.1 credits. The cost is rounded
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -37,7 +41,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiVoiceGenerator.Create(ai_voice_generator.CreateRequest{
+	result, err := client.V1.AiVoiceGenerator.Create(ai_voice_generator.CreateRequest{
 		Name: nullable.NewValue("My Voice Generator audio"),
 		Style: types.V1AiVoiceGeneratorCreateBodyStyle{
 			Language:  nullable.NewValue(types.V1AiVoiceGeneratorCreateBodyStyleLanguageEnumSpanish),
@@ -46,6 +50,10 @@ func main() {
 			VoiceName: types.V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnumElonMusk,
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

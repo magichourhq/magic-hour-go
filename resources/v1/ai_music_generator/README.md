@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key.
+
 ### AI Music Generator <a name="create"></a>
 
 Generate music from a description, with optional custom lyrics or instrumental-only output. Costs 1 credits per requested second. Returns a project ID; poll GET /v1/audio-projects/{id} for status and downloads.
@@ -26,6 +28,8 @@ Generate music from a description, with optional custom lyrics or instrumental-o
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -38,7 +42,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiMusicGenerator.Create(ai_music_generator.CreateRequest{
+	result, err := client.V1.AiMusicGenerator.Create(ai_music_generator.CreateRequest{
 		Duration: 120,
 		Name:     nullable.NewValue("My Music Generator audio"),
 		Style: types.V1AiMusicGeneratorCreateBodyStyle{
@@ -47,6 +51,10 @@ func main() {
 			Prompt:       "Dreamy synthwave with warm bass and soft vocals",
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

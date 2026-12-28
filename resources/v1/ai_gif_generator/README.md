@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key.
+
 ### AI GIF Generator <a name="create"></a>
 
 Create an AI GIF. Each GIF costs 50 credits.
@@ -23,6 +25,8 @@ Create an AI GIF. Each GIF costs 50 credits.
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -35,13 +39,17 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiGifGenerator.Create(ai_gif_generator.CreateRequest{
+	result, err := client.V1.AiGifGenerator.Create(ai_gif_generator.CreateRequest{
 		Name:         nullable.NewValue("My AI GIF gif"),
 		OutputFormat: nullable.NewValue(types.V1AiGifGeneratorCreateBodyOutputFormatEnumGif),
 		Style: types.V1AiGifGeneratorCreateBodyStyle{
 			Prompt: "Cute dancing cat, pixel art",
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

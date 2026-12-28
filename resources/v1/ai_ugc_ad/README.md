@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### AI UGC Ad Generator <a name="create"></a>
 
 Create a spoken presenter or ad video from a prepared image, approved script and end_seconds. Supply the image in assets.image_file_path. Synthesized dialogue is included; separate speech generation and lip sync are unnecessary for the same operation. Reuse an approved image directly; use Image Editor only for a requested visual change or a source problem that prevents the shot. For a supplied portrait and an existing recording whose performance must be preserved, use AI Talking Photo instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for model, script, duration, resolution and plan constraints. Review presenter/product likeness, spoken claims and the complete final word; exact voice matching is not promised.
@@ -26,6 +28,8 @@ Create a spoken presenter or ad video from a prepared image, approved script and
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -38,7 +42,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiUgcAd.Create(ai_ugc_ad.CreateRequest{
+	result, err := client.V1.AiUgcAd.Create(ai_ugc_ad.CreateRequest{
 		Assets: types.V1AiUgcAdCreateBodyAssets{
 			ImageFilePath: "api-assets/id/image.jpg",
 		},
@@ -47,6 +51,10 @@ func main() {
 		Resolution: nullable.NewValue(types.V1AiUgcAdCreateBodyResolutionEnum480p),
 		Script:     "Meet your new everyday essential.",
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

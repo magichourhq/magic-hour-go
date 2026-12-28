@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key.
+
 ### AI Image Generator <a name="create"></a>
 
 Create an AI image with advanced model selection and quality controls.
@@ -29,6 +31,8 @@ Create an AI image with advanced model selection and quality controls.
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -41,7 +45,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiImageGenerator.Create(ai_image_generator.CreateRequest{
+	result, err := client.V1.AiImageGenerator.Create(ai_image_generator.CreateRequest{
 		AspectRatio: nullable.NewValue(types.V1AiImageGeneratorCreateBodyAspectRatioEnum11),
 		ImageCount:  1,
 		Model:       nullable.NewValue(types.V1AiImageGeneratorCreateBodyModelEnumZImageTurbo),
@@ -52,6 +56,10 @@ func main() {
 			Tool:   nullable.NewValue(types.V1AiImageGeneratorCreateBodyStyleToolEnumAiAnimeGenerator),
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 
