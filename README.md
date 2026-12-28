@@ -87,17 +87,43 @@ API_TOKEN="your-api-key" go run main.go
 
 Project create endpoints accept an `Idempotency-Key` header, so you can safely retry a request without creating or paying for a second project. Repeating a key within 24 hours returns the original project. Keys are shared across your account, so use a new key, such as a UUID, for each project.
 
+Save this as `main.go` in a Go module with the SDK installed. Set `API_TOKEN` and choose a unique `IDEMPOTENCY_KEY` for this project. Keep that key if you retry this request.
+
 ```go
-res, err := client.V1.AiImageGenerator.Create(
-	ai_image_generator.CreateRequest{
-		ImageCount: 1,
-		Style:      types.V1AiImageGeneratorCreateBodyStyle{Prompt: "Cool image"},
-	},
-	func(req *http.Request) error {
-		req.Header.Set("Idempotency-Key", "5f3c1b9e-8a41-4a0e-9d3e-2f6a1c7b9e10")
-		return nil
-	},
+package main
+
+import (
+	"fmt"
+	"log"
+	"net/http"
+	"os"
+
+	sdk "github.com/magichourhq/magic-hour-go/client"
+	"github.com/magichourhq/magic-hour-go/resources/v1/ai_image_generator"
+	"github.com/magichourhq/magic-hour-go/types"
 )
+
+func main() {
+	key := os.Getenv("IDEMPOTENCY_KEY")
+	if key == "" {
+		log.Fatal("Set IDEMPOTENCY_KEY for this project")
+	}
+	client := sdk.NewClient(sdk.WithBearerAuth(os.Getenv("API_TOKEN")))
+	res, err := client.V1.AiImageGenerator.Create(
+		ai_image_generator.CreateRequest{
+			ImageCount: 1,
+			Style:      types.V1AiImageGeneratorCreateBodyStyle{Prompt: "Cool image"},
+		},
+		func(req *http.Request) error {
+			req.Header.Set("Idempotency-Key", key)
+			return nil
+		},
+	)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("Project ID:", res.Id)
+}
 ```
 
 ## Module Documentation and Snippets
