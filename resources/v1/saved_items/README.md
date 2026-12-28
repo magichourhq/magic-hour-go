@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key.
+
 ### List saved items <a name="list"></a>
 
 Returns active saved items owned by the authenticated account, newest first. Each item includes every saved asset with a durable file_path for reuse in compatible generation APIs and a temporary signed URL for previewing or downloading. Filter by type to find characters, references, voices, moodboards, or brand kits. To fetch the next page, pass the response's next_cursor as cursor.
@@ -22,6 +24,8 @@ Returns active saved items owned by the authenticated account, newest first. Eac
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -34,10 +38,14 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.SavedItems.List(saved_items.ListRequest{
+	result, err := client.V1.SavedItems.List(saved_items.ListRequest{
 		Limit: nullable.NewValue(20),
 		Type:  nullable.NewValue(types.V1SavedItemsListTypeEnumCharacter),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

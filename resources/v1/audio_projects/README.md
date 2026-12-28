@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace `cuid-example` with your project ID. Only run `Delete` for a project you want to remove.
+
 ### Delete audio <a name="delete"></a>
 
 Permanently delete the rendered audio file(s). This action is not reversible, please be sure before deleting.
@@ -20,6 +22,7 @@ Permanently delete the rendered audio file(s). This action is not reversible, pl
 package main
 
 import (
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -30,9 +33,11 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	err := client.V1.AudioProjects.Delete(audio_projects.DeleteRequest{
+	if err := client.V1.AudioProjects.Delete(audio_projects.DeleteRequest{
 		Id: "cuid-example",
-	})
+	}); err != nil {
+		log.Fatal(err)
+	}
 }
 ```
 
@@ -63,6 +68,8 @@ Check the progress of a audio project. The `downloads` field is populated after 
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -73,9 +80,13 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AudioProjects.Get(audio_projects.GetRequest{
+	result, err := client.V1.AudioProjects.Get(audio_projects.GetRequest{
 		Id: "cuid-example",
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace `cuid-example` with your project ID. Only run `Delete` for a project you want to remove.
+
 ### Delete video <a name="delete"></a>
 
 Delete the video project. This can’t be undone. A 204 confirms project deletion only. For completed projects, Magic Hour also attempts to remove output files.
@@ -20,6 +22,7 @@ Delete the video project. This can’t be undone. A 204 confirms project deletio
 package main
 
 import (
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -30,9 +33,11 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	err := client.V1.VideoProjects.Delete(video_projects.DeleteRequest{
+	if err := client.V1.VideoProjects.Delete(video_projects.DeleteRequest{
 		Id: "cuid-example",
-	})
+	}); err != nil {
+		log.Fatal(err)
+	}
 }
 ```
 
@@ -56,6 +61,8 @@ Returns the authenticated account's video projects, newest first. Deleted videos
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -68,10 +75,14 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.VideoProjects.List(video_projects.ListRequest{
+	result, err := client.V1.VideoProjects.List(video_projects.ListRequest{
 		Limit:  nullable.NewValue(20),
 		Status: nullable.NewValue(types.V1VideoProjectsListStatusEnumComplete),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 
@@ -125,6 +136,8 @@ Check the progress of a video project. The `downloads` field is populated after 
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -135,9 +148,13 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.VideoProjects.Get(video_projects.GetRequest{
+	result, err := client.V1.VideoProjects.Get(video_projects.GetRequest{
 		Id: "cuid-example",
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 
