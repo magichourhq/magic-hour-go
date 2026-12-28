@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### Character Replace <a name="create"></a>
 
 Recast a subject in existing footage or transfer its motion onto a reference character. Supply assets.video_file_path, assets.image_file_path and the selected start_seconds/end_seconds interval. style.mode replace substitutes the subject in the source scene; animate transfers the performance onto the reference image's character and composition. For face-only identity changes that retain the source body and clothing, use Face Swap Video instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for model-dependent duration, resolution, prompt direction and subject-selection controls. Review the intended subject, character likeness, action timing and scene continuity.
@@ -32,6 +34,8 @@ Recast a subject in existing footage or transfer its motion onto a reference cha
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -44,7 +48,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.CharacterReplace.Create(character_replace.CreateRequest{
+	result, err := client.V1.CharacterReplace.Create(character_replace.CreateRequest{
 		Assets: types.V1CharacterReplaceCreateBodyAssets{
 			ImageFilePath: "api-assets/id/5678.png",
 			VideoFilePath: "api-assets/id/1234.mp4",
@@ -59,6 +63,10 @@ func main() {
 			SelectionMode: nullable.NewValue(types.V1CharacterReplaceCreateBodyStyleSelectionModeEnumAuto),
 		}),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

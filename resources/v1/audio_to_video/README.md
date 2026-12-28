@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### Audio-to-Video <a name="create"></a>
 
 **What this API does**
@@ -52,6 +54,8 @@ For detailed examples, see the [product page](https://magichour.ai/products/audi
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -64,7 +68,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AudioToVideo.Create(audio_to_video.CreateRequest{
+	result, err := client.V1.AudioToVideo.Create(audio_to_video.CreateRequest{
 		Assets: types.V1AudioToVideoCreateBodyAssets{
 			AudioFilePath: "api-assets/id/1234.mp3",
 			ImageFilePath: nullable.NewValue("api-assets/id/1234.png"),
@@ -74,6 +78,10 @@ func main() {
 		Resolution:   nullable.NewValue(types.V1AudioToVideoCreateBodyResolutionEnum480p),
 		StartSeconds: nullable.NewValue(0.0),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

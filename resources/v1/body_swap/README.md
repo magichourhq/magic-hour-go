@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### Body Swap <a name="create"></a>
 
 Swap a person into a scene image using Nano Banana 2 Lite (640px/1k) or Nano Banana 2.1 (2k/4k). Credits depend on `resolution` (from 50 credits at 640px upward).
@@ -24,6 +26,8 @@ Swap a person into a scene image using Nano Banana 2 Lite (640px/1k) or Nano Ban
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -36,7 +40,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.BodySwap.Create(body_swap.CreateRequest{
+	result, err := client.V1.BodySwap.Create(body_swap.CreateRequest{
 		Assets: types.V1BodySwapCreateBodyAssets{
 			PersonFilePath: "api-assets/id/1234.png",
 			SceneFilePath:  "api-assets/id/5678.png",
@@ -44,6 +48,10 @@ func main() {
 		Name:       nullable.NewValue("My Body Swap image"),
 		Resolution: types.V1BodySwapCreateBodyResolutionEnum640px,
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

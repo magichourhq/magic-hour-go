@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### Video-to-Video <a name="create"></a>
 
 **What this API does**
@@ -69,6 +71,8 @@ V3 supports up to 1,200 output frames for square videos and 800 otherwise.
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -81,7 +85,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.VideoToVideo.Create(video_to_video.CreateRequest{
+	result, err := client.V1.VideoToVideo.Create(video_to_video.CreateRequest{
 		Assets: types.V1VideoToVideoCreateBodyAssets{
 			VideoFilePath: nullable.NewValue("api-assets/id/1234.mp4"),
 			VideoSource:   types.V1VideoToVideoCreateBodyAssetsVideoSourceEnumFile,
@@ -101,6 +105,10 @@ func main() {
 		},
 		Width: nullable.NewValue(1024),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

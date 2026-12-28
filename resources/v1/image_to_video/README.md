@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### Image-to-Video <a name="create"></a>
 
 Animate a starting image. Set `assets.image_file_path` to a direct image file URL or the `file_path` from [Generate Upload URLs](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls). Set `end_seconds` for the clip length and use `style.prompt` to guide the motion. For models that support an end frame, set `assets.end_image_file_path` to the final image.
@@ -39,6 +41,8 @@ See [Image-to-Video](https://magichour.ai/products/image-to-video) for examples.
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -51,7 +55,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.ImageToVideo.Create(image_to_video.CreateRequest{
+	result, err := client.V1.ImageToVideo.Create(image_to_video.CreateRequest{
 		Assets: types.V1ImageToVideoCreateBodyAssets{
 			EndImageFilePath: nullable.NewValue("api-assets/id/1234.png"),
 			ImageFilePath:    "api-assets/id/1234.png",
@@ -62,6 +66,10 @@ func main() {
 		Name:       nullable.NewValue("My Image to Video video"),
 		Resolution: nullable.NewValue(types.V1ImageToVideoCreateBodyResolutionEnum480p),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

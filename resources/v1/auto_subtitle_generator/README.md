@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### Auto Subtitle Generator <a name="create"></a>
 
 Generate an MP4 with burned-in captions in the video’s spoken language. Use the returned project ID with [Get video details](https://docs.magichour.ai/api-reference/video-projects/get-video-details). When the status is `complete`, download the video from `downloads[].url`. The API offers no SRT or VTT export.
@@ -27,6 +29,8 @@ Generate an MP4 with burned-in captions in the video’s spoken language. Use th
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -39,7 +43,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AutoSubtitleGenerator.Create(auto_subtitle_generator.CreateRequest{
+	result, err := client.V1.AutoSubtitleGenerator.Create(auto_subtitle_generator.CreateRequest{
 		Assets: types.V1AutoSubtitleGeneratorCreateBodyAssets{
 			VideoFilePath: "api-assets/id/1234.mp4",
 		},
@@ -50,6 +54,10 @@ func main() {
 			Template: nullable.NewValue(types.V1AutoSubtitleGeneratorCreateBodyStyleTemplateEnumKaraoke),
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

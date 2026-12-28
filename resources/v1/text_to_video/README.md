@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key.
+
 ### Text-to-Video <a name="create"></a>
 
 Generate a video from a text prompt. A prompt-only request needs `style.prompt` and `end_seconds`. Some models also support media `references`.
@@ -36,6 +38,8 @@ See [Text-to-Video](https://magichour.ai/products/text-to-video) for examples.
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -48,7 +52,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.TextToVideo.Create(text_to_video.CreateRequest{
+	result, err := client.V1.TextToVideo.Create(text_to_video.CreateRequest{
 		AspectRatio: nullable.NewValue(types.V1TextToVideoCreateBodyAspectRatioEnum169),
 		Audio:       nullable.NewValue(true),
 		EndSeconds:  5.0,
@@ -59,6 +63,10 @@ func main() {
 			Prompt: "a dog running",
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

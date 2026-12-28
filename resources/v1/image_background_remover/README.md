@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### Image Background Remover <a name="create"></a>
 
 Remove background from image. Each image costs 5 credits.
@@ -23,6 +25,8 @@ Remove background from image. Each image costs 5 credits.
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -35,13 +39,17 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.ImageBackgroundRemover.Create(image_background_remover.CreateRequest{
+	result, err := client.V1.ImageBackgroundRemover.Create(image_background_remover.CreateRequest{
 		Assets: types.V1ImageBackgroundRemoverCreateBodyAssets{
 			BackgroundImageFilePath: nullable.NewValue("api-assets/id/1234.png"),
 			ImageFilePath:           "api-assets/id/1234.png",
 		},
 		Name: nullable.NewValue("My Background Remover image"),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### Face Swap Video <a name="create"></a>
 
 Replace facial identity in an existing video while retaining the source body, clothing, scene and performance. Supply assets.video_source, the matching video_file_path or youtube_url, and start_seconds/end_seconds. Use a replacement image for all-faces mode, or detected-face mappings for individual-faces mode. For whole-character recasting or motion transfer to a reference character, use Character Replace instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for face selection, version and plan constraints. Review identity, occlusions, temporal stability and whether other people remain unchanged.
@@ -34,6 +36,8 @@ Replace facial identity in an existing video while retaining the source body, cl
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -46,7 +50,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.FaceSwap.Create(face_swap.CreateRequest{
+	result, err := client.V1.FaceSwap.Create(face_swap.CreateRequest{
 		Assets: types.V1FaceSwapCreateBodyAssets{
 			FaceSwapMode:  nullable.NewValue(types.V1FaceSwapCreateBodyAssetsFaceSwapModeEnumAllFaces),
 			ImageFilePath: nullable.NewValue("api-assets/id/1234.png"),
@@ -61,6 +65,10 @@ func main() {
 			Version: nullable.NewValue(types.V1FaceSwapCreateBodyStyleVersionEnumDefault),
 		}),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 
