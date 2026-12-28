@@ -27,7 +27,7 @@ type V1TextToVideoCreateBody struct {
 	// * **`wan-3.0`**: Supports 16:9, 9:16, 1:1.
 	//
 	AspectRatio nullable.Nullable[V1TextToVideoCreateBodyAspectRatioEnum] `json:"aspect_ratio,omitempty"`
-	// Whether to include audio in the video. Defaults to `false` if not specified.
+	// Set to `true` to generate sound. For current model names, audio defaults to `false` even if `style.prompt` includes dialogue.
 	//
 	// Audio support varies by model:
 	// * **`gemini-omni-1.2`**: Toggle-able: no additional credits for audio

@@ -12,13 +12,13 @@ Turn an uploaded video into a completed video project, so it can be downloaded a
 
 #### Parameters
 
-| Parameter          | Required | Description                                                                      | Example                                                                            |
-| ------------------ | :------: | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Parameter          | Required | Description                                                                      | Example                                                                                                            |
+| ------------------ | :------: | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `Assets`           |    ✓     |                                                                                  | `V1VideoImportCreateBodyAssets {ImageFilePath: "api-assets/id/1234.png",VideoFilePath: "api-assets/id/1234.mp4",}` |
-| `└─ ImageFilePath` |    ✓     | Poster image shown for the video. The file_path returned by the upload urls API. | `"api-assets/id/1234.png"`                                                                         |
-| `└─ VideoFilePath` |    ✓     | Video to import. The file_path returned by the upload urls API.                  | `"api-assets/id/1234.mp4"`                                                                         |
-| `EndSeconds`       |    ✓     | End time of your clip (seconds). Must be greater than start_seconds.             | `5.0`                                                                              |
-| `Name`             |    ✗     | Give your video a custom name for easy identification.                           | `"My Video Import video"`                                                          |
+| `└─ ImageFilePath` |    ✓     | Poster image shown for the video. The file_path returned by the upload urls API. | `"api-assets/id/1234.png"`                                                                                         |
+| `└─ VideoFilePath` |    ✓     | Video to import. The file_path returned by the upload urls API.                  | `"api-assets/id/1234.mp4"`                                                                                         |
+| `EndSeconds`       |    ✓     | End time of your clip (seconds). Must be greater than start_seconds.             | `5.0`                                                                                                              |
+| `Name`             |    ✗     | Give your video a custom name for easy identification.                           | `"My Video Import video"`                                                                                          |
 
 #### Example Snippet
 

@@ -18,8 +18,8 @@ func TestCreate200SuccessAllParams(t *testing.T) {
 	)
 	res, err := client.V1.VideoImport.Create(video_import.CreateRequest{
 		Assets: types.V1VideoImportCreateBodyAssets{
-			ImageFilePath: "string",
-			VideoFilePath: "string",
+			ImageFilePath: "api-assets/id/1234.png",
+			VideoFilePath: "api-assets/id/1234.mp4",
 		},
 		EndSeconds: 5.0,
 		Name:       nullable.NewValue("My Video Import video"),
