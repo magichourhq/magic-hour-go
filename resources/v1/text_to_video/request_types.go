@@ -28,7 +28,7 @@ type CreateRequest struct {
 	// * **`wan-3.0`**: Supports 16:9, 9:16, 1:1.
 	//
 	AspectRatio nullable.Nullable[types.V1TextToVideoCreateBodyAspectRatioEnum] `json:"aspect_ratio,omitempty"`
-	// Whether to include audio in the video. Defaults to `false` if not specified.
+	// Set to `true` to generate sound. For current model names, audio defaults to `false` even if `style.prompt` includes dialogue.
 	//
 	// Audio support varies by model:
 	// * **`gemini-omni-1.2`**: Toggle-able: no additional credits for audio
@@ -102,7 +102,7 @@ type CreateRequest struct {
 	Orientation nullable.Nullable[types.V1TextToVideoCreateBodyOrientationEnum] `json:"orientation,omitempty"`
 	// Name references without @ and refer to them as @name in style.prompt. Names must be unique, ignoring case. Maximum 50 references total. Omit for no references.
 	//
-	// Reference media for video generation.
+	// Reference media for video generation. If you omit `model` or set it to `default`, the API selects a model that supports references.
 	//
 	// Supported models and reference media:
 	// * **`gemini-omni-1.2`**: Supports images, videos. Up to 10 references, including at most 3 videos.

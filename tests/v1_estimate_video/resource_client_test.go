@@ -20,6 +20,7 @@ func TestList200SuccessAllParams(t *testing.T) {
 		EndSeconds:        5.0,
 		Tool:              types.V1EstimateVideoListToolEnumImageToVideo,
 		Audio:             nullable.NewValue(true),
+		HasReferences:     nullable.NewValue(true),
 		HasVideoReference: nullable.NewValue(true),
 		Mode:              nullable.NewValue(types.V1EstimateVideoListModeEnumAnimate),
 		Model:             nullable.NewValue("kling-3.0"),

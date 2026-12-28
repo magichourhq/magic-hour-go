@@ -28,6 +28,8 @@ func NewClient(coreClient *sdkcore.CoreClient) *Client {
 //
 // Edit images with AI.
 //
+// Sign in to [run a sample in the API Playground](https://magichour.ai/developer?tab=playground&tool=ai-image-editor&ref=docs-api-reference-playground&utm_source=docs&utm_medium=referral&utm_campaign=api-reference) without an API key. Running the sample uses credits.
+//
 // POST /v1/ai-image-editor
 func (c *Client) Create(request CreateRequest, reqModifiers ...RequestModifier) (types.V1AiImageEditorCreateResponse, error) {
 	// URL formatting
