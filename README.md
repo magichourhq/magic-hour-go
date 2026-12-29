@@ -12,6 +12,16 @@ If you have any questions, please reach out to us via [discord](https://discord.
 
 ## Install
 
+For a new app, create a Go module from an empty directory.
+
+```sh
+mkdir magic-hour-quickstart
+cd magic-hour-quickstart
+go mod init example.com/magic-hour-quickstart
+```
+
+Install the SDK from inside your module directory.
+
 ```sh
 go get -u github.com/magichourhq/magic-hour-go/client
 ```
