@@ -22,12 +22,9 @@ Get the credits an audio create request charges. Pass `tool` and the required fi
 package main
 
 import (
-	"fmt"
-	"log"
-	"os"
+	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
-	"github.com/magichourhq/magic-hour-go/nullable"
 	audio "github.com/magichourhq/magic-hour-go/resources/v1/estimate/audio"
 	types "github.com/magichourhq/magic-hour-go/types"
 )
@@ -36,14 +33,9 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	estimate, err := client.V1.Estimate.Audio.List(audio.ListRequest{
-		Tool:           types.V1EstimateAudioListToolEnumAiVoiceGenerator,
-		CharacterCount: nullable.NewValue(120),
+	res, err := client.V1.Estimate.Audio.List(audio.ListRequest{
+		Tool: types.V1EstimateAudioListToolEnumAiVoiceGenerator,
 	})
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Println("Estimated credits:", estimate.EstimatedCredits)
 }
 ```
 
@@ -56,7 +48,7 @@ func main() {
 ##### Example
 
 ```go
-types.V1EstimateAudioListResponse{
-	EstimatedCredits: 12,
+V1EstimateAudioListResponse {
+EstimatedCredits: 150,
 }
 ```
