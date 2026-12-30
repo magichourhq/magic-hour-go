@@ -1,6 +1,6 @@
 package types
 
-// Output video resolution. Defaults to `720p` on paid tiers and `480p` on free tiers.
+// Defaults to `720p` with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is `480p`.
 type V1AudioToVideoCreateBodyResolutionEnum string
 
 const (
