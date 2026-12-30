@@ -1,6 +1,6 @@
 package types
 
-// Defaults to kling-3.0 on paid plans and ltx-2.5 on free plans.
+// Defaults to kling-3.0 with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is ltx-2.5.
 type V1AiUgcAdCreateBodyModelEnum string
 
 const (

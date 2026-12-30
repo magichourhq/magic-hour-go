@@ -15,9 +15,9 @@ type V1AiUgcAdCreateBody struct {
 	// * veo3.1: 4, 6, 8, 15, 22, 29, 36, 43, 50, 57, 64, 71, 78, 85, 92, 99, 106, 113, 120, 127, 134, 141 seconds.
 	// Free plans are limited to 5 seconds unless a credit pack has been purchased.
 	EndSeconds float64 `json:"end_seconds"`
-	// Defaults to kling-3.0 on paid plans and ltx-2.5 on free plans.
+	// Defaults to kling-3.0 with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is ltx-2.5.
 	Model nullable.Nullable[V1AiUgcAdCreateBodyModelEnum] `json:"model,omitempty"`
-	// Defaults to 720p on paid plans and 480p on free plans. Unsupported model/resolution combinations and resolutions unavailable for your plan are rejected.
+	// Defaults to 720p with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is 480p. The API rejects resolutions unavailable for your model or account.
 	Resolution nullable.Nullable[V1AiUgcAdCreateBodyResolutionEnum] `json:"resolution,omitempty"`
 	// The words the actor should speak. Character limits apply after trimming:
 	// * kling-3.0: 2304 characters.
