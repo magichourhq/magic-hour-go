@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### Lip Sync <a name="create"></a>
 
 Match the lip movements in existing speaker footage to supplied replacement audio while retaining the source scene and performance. Supply assets.audio_file_path, assets.video_source, the matching video_file_path or youtube_url, and start_seconds/end_seconds. For a still portrait and recording, use AI Talking Photo. To translate the source speech while preserving the speaker's voice and synchronizing lips in one job, use AI Video Translator instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for generation-mode, source-video and plan constraints, then review mouth timing and complete speech in the result.
@@ -33,6 +35,8 @@ Match the lip movements in existing speaker footage to supplied replacement audi
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -45,7 +49,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.LipSync.Create(lip_sync.CreateRequest{
+	result, err := client.V1.LipSync.Create(lip_sync.CreateRequest{
 		Assets: types.V1LipSyncCreateBodyAssets{
 			AudioFilePath: "api-assets/id/1234.mp3",
 			VideoFilePath: nullable.NewValue("api-assets/id/1234.mp4"),
@@ -57,6 +61,10 @@ func main() {
 		Resolution:   nullable.NewValue(types.V1LipSyncCreateBodyResolutionEnum480p),
 		StartSeconds: 0.0,
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

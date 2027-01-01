@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. [Upload a poster and a video](../files/upload_urls/README.md) at least five seconds long. Set `MAGIC_HOUR_POSTER_PATH` and `MAGIC_HOUR_VIDEO_PATH` to their respective `file_path` values. Use the same account for both files.
+
 ### Import Video <a name="create"></a>
 
 Turn an uploaded video into a completed video project, so it can be downloaded and appears in the project history. Nothing is generated and no credits are charged.
@@ -24,6 +26,8 @@ Turn an uploaded video into a completed video project, so it can be downloaded a
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -33,17 +37,26 @@ import (
 )
 
 func main() {
+	poster := os.Getenv("MAGIC_HOUR_POSTER_PATH")
+	video := os.Getenv("MAGIC_HOUR_VIDEO_PATH")
+	if poster == "" || video == "" {
+		log.Fatal("Set MAGIC_HOUR_POSTER_PATH and MAGIC_HOUR_VIDEO_PATH to the file paths returned for your uploads")
+	}
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.VideoImport.Create(video_import.CreateRequest{
+	result, err := client.V1.VideoImport.Create(video_import.CreateRequest{
 		Assets: types.V1VideoImportCreateBodyAssets{
-			ImageFilePath: "api-assets/id/1234.png",
-			VideoFilePath: "api-assets/id/1234.mp4",
+			ImageFilePath: poster,
+			VideoFilePath: video,
 		},
 		EndSeconds: 5.0,
 		Name:       nullable.NewValue("My Video Import video"),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

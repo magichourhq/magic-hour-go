@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads. Replace `uuid-example` with the ID returned by face detection.
+
 ### Get face detection details <a name="get"></a>
 
 Get the details of a face detection task.
@@ -24,6 +26,8 @@ When `status` is `error`, the `error` field explains why (for example `nsfw` whe
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -34,9 +38,13 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.FaceDetection.Get(face_detection.GetRequest{
+	result, err := client.V1.FaceDetection.Get(face_detection.GetRequest{
 		Id: "uuid-example",
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 
@@ -90,6 +98,8 @@ Note: Face detection is free to use for the near future. Pricing may change in t
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -102,12 +112,16 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.FaceDetection.Create(face_detection.CreateRequest{
+	result, err := client.V1.FaceDetection.Create(face_detection.CreateRequest{
 		Assets: types.V1FaceDetectionCreateBodyAssets{
 			TargetFilePath: "api-assets/id/1234.png",
 		},
 		ConfidenceScore: nullable.NewValue(0.5),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

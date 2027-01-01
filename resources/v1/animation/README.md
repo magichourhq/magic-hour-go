@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### Animation <a name="create"></a>
 
 Create a Animation video. The estimated frame cost is calculated based on the `fps` and `end_seconds` input.
@@ -36,6 +38,8 @@ Create a Animation video. The estimated frame cost is calculated based on the `f
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -48,7 +52,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.Animation.Create(animation.CreateRequest{
+	result, err := client.V1.Animation.Create(animation.CreateRequest{
 		Assets: types.V1AnimationCreateBodyAssets{
 			AudioFilePath: nullable.NewValue("api-assets/id/1234.mp3"),
 			AudioSource:   types.V1AnimationCreateBodyAssetsAudioSourceEnumFile,
@@ -68,6 +72,10 @@ func main() {
 		},
 		Width: 512,
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

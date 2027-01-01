@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### Face Swap Photo <a name="create"></a>
 
 Create a face swap photo. Photos start at 10 credits. Cost depends on the selected resolution.
@@ -26,6 +28,8 @@ Create a face swap photo. Photos start at 10 credits. Cost depends on the select
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -38,7 +42,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.FaceSwapPhoto.Create(face_swap_photo.CreateRequest{
+	result, err := client.V1.FaceSwapPhoto.Create(face_swap_photo.CreateRequest{
 		Assets: types.V1FaceSwapPhotoCreateBodyAssets{
 			FaceSwapMode:   nullable.NewValue(types.V1FaceSwapPhotoCreateBodyAssetsFaceSwapModeEnumAllFaces),
 			SourceFilePath: nullable.NewValue("api-assets/id/1234.png"),
@@ -47,6 +51,10 @@ func main() {
 		Name:       nullable.NewValue("My Face Swap image"),
 		Resolution: nullable.NewValue(types.V1FaceSwapPhotoCreateBodyResolutionEnum640px),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

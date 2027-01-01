@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### Photo Colorizer <a name="create"></a>
 
 Colorize image. Each image costs 10 credits.
@@ -22,6 +24,8 @@ Colorize image. Each image costs 10 credits.
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -34,12 +38,16 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.PhotoColorizer.Create(photo_colorizer.CreateRequest{
+	result, err := client.V1.PhotoColorizer.Create(photo_colorizer.CreateRequest{
 		Assets: types.V1PhotoColorizerCreateBodyAssets{
 			ImageFilePath: "api-assets/id/1234.png",
 		},
 		Name: nullable.NewValue("My Photo Colorizer image"),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 
