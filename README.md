@@ -18,7 +18,7 @@ go get -u github.com/magichourhq/magic-hour-go/client
 
 ## Usage
 
-[Generate an API key](https://magichour.ai/developer), then save this as `main.go` in your Go module:
+[Generate an API key](https://magichour.ai/developer?tab=api-keys&example=v1.text_to_video.create), then save this as `main.go` in your Go module:
 
 ```go
 package main
