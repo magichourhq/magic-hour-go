@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key.
+
 ### Generate asset upload urls <a name="create"></a>
 
 Generates a list of pre-signed upload URLs for the assets required. This API is only necessary if you want to upload to Magic Hour's storage. Refer to the [Input Files Guide](https://docs.magichour.ai/integration/inputs-and-outputs) for more details.
@@ -50,6 +52,8 @@ After the upload succeeds, use the `file_path` from the same response item as yo
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -61,7 +65,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.Files.UploadUrls.Create(upload_urls.CreateRequest{
+	result, err := client.V1.Files.UploadUrls.Create(upload_urls.CreateRequest{
 		Items: []types.V1FilesUploadUrlsCreateBodyItemsItem{
 			types.V1FilesUploadUrlsCreateBodyItemsItem{
 				Extension: "mp4",
@@ -73,6 +77,10 @@ func main() {
 			},
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

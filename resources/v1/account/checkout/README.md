@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key.
+
 ### Create checkout <a name="create"></a>
 
 Create a Stripe Checkout link for the account that owns the API key. Nothing is charged until the checkout is completed in a browser.
@@ -22,6 +24,8 @@ Create a Stripe Checkout link for the account that owns the API key. Nothing is 
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -34,11 +38,15 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.Account.Checkout.Create(checkout.CreateRequest{
+	result, err := client.V1.Account.Checkout.Create(checkout.CreateRequest{
 		CreditShortfall: nullable.NewValue(150.0),
 		PackCount:       nullable.NewValue(3),
 		Type:            types.V1AccountCheckoutCreateBodyTypeEnumCreditPack,
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

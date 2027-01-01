@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key.
+
 ### Estimate image credits <a name="list"></a>
 
 Get the credits an image create request charges. Pass `tool` and match the settings you plan to use for creation. For `body-swap`, `resolution` is required. For `ai-image-upscaler`, `scale_factor` is required. Does not create a project or spend credits. It prices the fields passed here. It does not check your plan, your balance or the rest of the create request.
@@ -25,6 +27,8 @@ Get the credits an image create request charges. Pass `tool` and match the setti
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -36,9 +40,13 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.Estimate.Image.List(image.ListRequest{
+	result, err := client.V1.Estimate.Image.List(image.ListRequest{
 		Tool: types.V1EstimateImageListToolEnumAiImageEditor,
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

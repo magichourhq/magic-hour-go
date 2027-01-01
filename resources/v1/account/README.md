@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key.
+
 ### Get account details <a name="list"></a>
 
 Get the current credit balance and subscription details of the account that owns the API key.
@@ -14,6 +16,8 @@ Get the current credit balance and subscription details of the account that owns
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -23,7 +27,11 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.Account.List()
+	result, err := client.V1.Account.List()
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 
