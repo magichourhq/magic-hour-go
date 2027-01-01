@@ -12,6 +12,16 @@ If you have any questions, please reach out to us via [discord](https://discord.
 
 ## Install
 
+For a new app, create a Go module from an empty directory.
+
+```sh
+mkdir magic-hour-quickstart
+cd magic-hour-quickstart
+go mod init example.com/magic-hour-quickstart
+```
+
+Install the SDK from inside your module directory.
+
 ```sh
 go get -u github.com/magichourhq/magic-hour-go/client
 ```
@@ -74,10 +84,17 @@ func main() {
 }
 ```
 
-Run it to get the video's download URL:
+Run this in Bash. It uses your exported `API_TOKEN` or prompts for your key without displaying it. This creates a video, uses credits, and prints a download URL.
 
-```sh
-API_TOKEN="your-api-key" go run main.go
+```bash
+(
+  if [ -z "${API_TOKEN:-}" ]; then
+    printf 'Magic Hour API key: ' >&2
+    IFS= read -rs API_TOKEN
+    printf '\n' >&2
+  fi
+  API_TOKEN="${API_TOKEN:?An API key is required}" go run main.go
+)
 ```
 
 > [!WARNING]
@@ -87,17 +104,43 @@ API_TOKEN="your-api-key" go run main.go
 
 Project create endpoints accept an `Idempotency-Key` header, so you can safely retry a request without creating or paying for a second project. Repeating a key within 24 hours returns the original project. Keys are shared across your account, so use a new key, such as a UUID, for each project.
 
+Save this as `main.go` in a Go module with the SDK installed. Set `API_TOKEN` and choose a unique `IDEMPOTENCY_KEY` for this project. Keep that key if you retry this request.
+
 ```go
-res, err := client.V1.AiImageGenerator.Create(
-	ai_image_generator.CreateRequest{
-		ImageCount: 1,
-		Style:      types.V1AiImageGeneratorCreateBodyStyle{Prompt: "Cool image"},
-	},
-	func(req *http.Request) error {
-		req.Header.Set("Idempotency-Key", "5f3c1b9e-8a41-4a0e-9d3e-2f6a1c7b9e10")
-		return nil
-	},
+package main
+
+import (
+	"fmt"
+	"log"
+	"net/http"
+	"os"
+
+	sdk "github.com/magichourhq/magic-hour-go/client"
+	"github.com/magichourhq/magic-hour-go/resources/v1/ai_image_generator"
+	"github.com/magichourhq/magic-hour-go/types"
 )
+
+func main() {
+	key := os.Getenv("IDEMPOTENCY_KEY")
+	if key == "" {
+		log.Fatal("Set IDEMPOTENCY_KEY for this project")
+	}
+	client := sdk.NewClient(sdk.WithBearerAuth(os.Getenv("API_TOKEN")))
+	res, err := client.V1.AiImageGenerator.Create(
+		ai_image_generator.CreateRequest{
+			ImageCount: 1,
+			Style:      types.V1AiImageGeneratorCreateBodyStyle{Prompt: "Cool image"},
+		},
+		func(req *http.Request) error {
+			req.Header.Set("Idempotency-Key", key)
+			return nil
+		},
+	)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("Project ID:", res.Id)
+}
 ```
 
 ## Module Documentation and Snippets
