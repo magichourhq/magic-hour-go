@@ -64,6 +64,10 @@ func main() {
 
 		switch video.Status {
 		case types.V1VideoProjectsGetResponseStatusEnumComplete:
+			if len(video.Downloads) == 0 {
+				fmt.Fprintf(os.Stderr, "No download is available for project %s.\n", project.Id)
+				os.Exit(1)
+			}
 			fmt.Println("Download URL:", video.Downloads[0].Url)
 			return
 		case types.V1VideoProjectsGetResponseStatusEnumError, types.V1VideoProjectsGetResponseStatusEnumCanceled:
