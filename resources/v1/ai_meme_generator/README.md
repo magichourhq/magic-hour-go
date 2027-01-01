@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key.
+
 ### AI Meme Generator <a name="create"></a>
 
 Create an AI generated meme. Each meme costs 10 credits.
@@ -24,6 +26,8 @@ Create an AI generated meme. Each meme costs 10 credits.
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -36,7 +40,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiMemeGenerator.Create(ai_meme_generator.CreateRequest{
+	result, err := client.V1.AiMemeGenerator.Create(ai_meme_generator.CreateRequest{
 		Name: nullable.NewValue("My Funny Meme"),
 		Style: types.V1AiMemeGeneratorCreateBodyStyle{
 			SearchWeb: nullable.NewValue(false),
@@ -44,6 +48,10 @@ func main() {
 			Topic:     "When the code finally works",
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

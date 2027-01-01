@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. This example edits a public portrait. If you use uploaded images or saved references, choose files from the same account.
+
 ### AI Image Editor <a name="create"></a>
 
 Edit images with AI.
@@ -32,6 +34,8 @@ Sign in to [run a sample in the API Playground](https://magichour.ai/developer?t
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -44,12 +48,11 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiImageEditor.Create(ai_image_editor.CreateRequest{
+	result, err := client.V1.AiImageEditor.Create(ai_image_editor.CreateRequest{
 		AspectRatio: nullable.NewValue(types.V1AiImageEditorCreateBodyAspectRatioEnum11),
 		Assets: types.V1AiImageEditorCreateBodyAssets{
 			ImageFilePaths: nullable.NewValue([]string{
-				"api-assets/id/1234.png",
-				"saved-items/id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+				"https://d28dkohlqf5vwj.cloudfront.net/models/flux-2-klein/street-portrait.jpg",
 			}),
 		},
 		ImageCount: nullable.NewValue(1.0),
@@ -60,6 +63,10 @@ func main() {
 			Prompt: "Give me sunglasses",
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

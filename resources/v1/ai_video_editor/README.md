@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### AI Video Editor <a name="create"></a>
 
 Edit an existing video with a text prompt.
@@ -37,6 +39,8 @@ See the [AI Video Editor](https://magichour.ai/products/ai-video-editor) for exa
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -49,7 +53,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiVideoEditor.Create(ai_video_editor.CreateRequest{
+	result, err := client.V1.AiVideoEditor.Create(ai_video_editor.CreateRequest{
 		Assets: types.V1AiVideoEditorCreateBodyAssets{
 			VideoFilePath: "api-assets/id/1234.mp4",
 		},
@@ -62,6 +66,10 @@ func main() {
 			Prompt: "Change the car color to blue",
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

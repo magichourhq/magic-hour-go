@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### AI Talking Photo <a name="create"></a>
 
 Animate a still portrait to speak an existing recording. Supply assets.image_file_path, assets.audio_file_path and the audio interval in start_seconds/end_seconds. Reuse the portrait's likeness and supplied audio performance; review both in the finished video. This API requires audio and does not synthesize speech from text. For existing video and replacement audio, use Lip Sync. For a prepared ad image and written script with synthesized dialogue, use AI UGC Ad Generator. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for generation-mode, duration, resolution and plan constraints.
@@ -31,6 +33,8 @@ Animate a still portrait to speak an existing recording. Supply assets.image_fil
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -43,7 +47,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiTalkingPhoto.Create(ai_talking_photo.CreateRequest{
+	result, err := client.V1.AiTalkingPhoto.Create(ai_talking_photo.CreateRequest{
 		Assets: types.V1AiTalkingPhotoCreateBodyAssets{
 			AudioFilePath: "api-assets/id/1234.mp3",
 			ImageFilePath: "api-assets/id/1234.png",
@@ -53,6 +57,10 @@ func main() {
 		Resolution:   nullable.NewValue(types.V1AiTalkingPhotoCreateBodyResolutionEnum480p),
 		StartSeconds: 0.0,
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

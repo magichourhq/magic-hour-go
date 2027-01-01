@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### AI Image Upscaler <a name="create"></a>
 
 Upscale your image using AI. Each 2x upscale costs 50 credits for balanced/creative modes, and 25 credits for preserve. 4x upscale costs 200 and 100 credits respectively.
@@ -27,6 +29,8 @@ Upscale your image using AI. Each 2x upscale costs 50 credits for balanced/creat
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -39,7 +43,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiImageUpscaler.Create(ai_image_upscaler.CreateRequest{
+	result, err := client.V1.AiImageUpscaler.Create(ai_image_upscaler.CreateRequest{
 		Assets: types.V1AiImageUpscalerCreateBodyAssets{
 			ImageFilePath: "api-assets/id/1234.png",
 		},
@@ -49,6 +53,10 @@ func main() {
 			Mode: nullable.NewValue(types.V1AiImageUpscalerCreateBodyStyleModeEnumPreserve),
 		}),
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

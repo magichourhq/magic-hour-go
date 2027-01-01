@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### AI Voice Cloner <a name="create"></a>
 
 Clone a voice from an audio sample and generate speech.
@@ -29,6 +31,8 @@ Clone a voice from an audio sample and generate speech.
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -41,7 +45,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiVoiceCloner.Create(ai_voice_cloner.CreateRequest{
+	result, err := client.V1.AiVoiceCloner.Create(ai_voice_cloner.CreateRequest{
 		Assets: types.V1AiVoiceClonerCreateBodyAssets{
 			AudioFilePath: "api-assets/id/1234.mp3",
 		},
@@ -52,6 +56,10 @@ func main() {
 			Speed:    nullable.NewValue(1.15),
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

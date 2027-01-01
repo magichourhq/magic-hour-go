@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Replace the `api-assets/` paths with the `file_path` values returned for your uploads.
+
 ### AI Face Editor <a name="create"></a>
 
 Edit facial features of an image using AI. Each edit costs 1 frame. The height/width of the output image depends on your subscription. Please refer to our [pricing](https://magichour.ai/pricing) page for more details
@@ -38,6 +40,8 @@ Edit facial features of an image using AI. Each edit costs 1 frame. The height/w
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -50,7 +54,7 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiFaceEditor.Create(ai_face_editor.CreateRequest{
+	result, err := client.V1.AiFaceEditor.Create(ai_face_editor.CreateRequest{
 		Assets: types.V1AiFaceEditorCreateBodyAssets{
 			ImageFilePath: "api-assets/id/1234.png",
 		},
@@ -73,6 +77,10 @@ func main() {
 			MouthSmile:              nullable.NewValue(0.0),
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 

@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key.
+
 ### AI QR Code Generator <a name="create"></a>
 
 Create an AI QR code. Each QR code costs 0 credits.
@@ -23,6 +25,8 @@ Create an AI QR code. Each QR code costs 0 credits.
 package main
 
 import (
+	fmt "fmt"
+	log "log"
 	os "os"
 
 	sdk "github.com/magichourhq/magic-hour-go/client"
@@ -35,13 +39,17 @@ func main() {
 	client := sdk.NewClient(
 		sdk.WithBearerAuth(os.Getenv("API_TOKEN")),
 	)
-	res, err := client.V1.AiQrCodeGenerator.Create(ai_qr_code_generator.CreateRequest{
+	result, err := client.V1.AiQrCodeGenerator.Create(ai_qr_code_generator.CreateRequest{
 		Content: "https://magichour.ai",
 		Name:    nullable.NewValue("My QR Code image"),
 		Style: types.V1AiQrCodeGeneratorCreateBodyStyle{
 			ArtStyle: "Watercolor",
 		},
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
 }
 ```
 
